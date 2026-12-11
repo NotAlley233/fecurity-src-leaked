@@ -14,7 +14,8 @@
 ```text
 Loader (5_loader)  ── 释放/修补 UEFI 引导镜像，写入 bootkit
    │
-   ├─ 1_bootkit         UEFI DXE 阶段执行：hook BootServices，map 各模块到内核内存
+   ├─ 1_bootkit         UEFI 阶段执行：在 winload.efi 内 inline hook BlLdrLoadImage /
+   │                    BlImgGetPEImageSize / OslpInitializeFeatureSettings，map 各模块到内核内存
    │     ├─ 2_hypervisor_intel   VMX + EPT，CPUID 后门与 guest 通信
    │     ├─ 3_hypervisor_amd     SVM + NPT
    │     ├─ 4_post_run           boot 后内核驱动（EPT SDK / 手动导入 / 引导还原）
@@ -66,5 +67,15 @@ msbuild face_boot.sln /p:Configuration=Rel /p:Platform=x64 /m
 
 ## 来源说明
 
-`Fecurity` 为商业外挂（PUBG），本树来自第三方泄漏的两份快照，版权归原作者。
-仅作研究存档，不提供任何担保；自行承担使用后果。
+本树里能证明的东西只有这些：
+
+- 产品标识来自代码本身：`Fecurity Labs` / `Version:` 打印、`https://fecurity.cloud/guide/`、
+  RootNamespace `FecurityVM`、启动画面字符串 `FECURITY IS HERE. HAPPY NEW YEAR.`（`bootkit/bootkit_main.cpp:523`）。
+- 本树是 **loader + bootkit + hypervisor + post-boot driver** 这一半，不含游戏侧：
+  全树 grep `pubg|TslGame|battleground|apex|fortnite|bf6|battlefield` 零命中（只有 zydis 指令表里的
+  `0xBF6` 这类数字误匹配），没有任何游戏名、偏移表或游戏模块。
+- `0_cheat_data` 做的事只是把外部的 `_in_driver\drv.sys` 转成 `cheat_raw_bytes[]` 数组嵌入，
+  那个 `drv.sys` 不在包里（`_in_driver` 目录是空的）。对接哪个游戏由这个缺失的驱动决定，本树看不出来。
+- 因此本仓库不针对任何具体游戏；谁把它配到哪个游戏上，是补上 `drv.sys` 之后的事。
+
+版权归原作者，仅作研究存档，不提供任何担保。
