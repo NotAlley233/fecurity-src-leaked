@@ -1,0 +1,3 @@
+EXPORTS
+	mapper_ctx @1 NONAME
+	mapper_ctx_hv @2 NONAME

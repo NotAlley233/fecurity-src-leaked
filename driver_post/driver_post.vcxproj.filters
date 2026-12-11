@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="postcall_main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="crt.hpp">
+      <Filter>sdk</Filter>
+    </ClInclude>
+    <ClInclude Include="helpers.hpp">
+      <Filter>helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="internals.h">
+      <Filter>helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="manual_import.hpp">
+      <Filter>sdk</Filter>
+    </ClInclude>
+    <ClInclude Include="globals.hpp" />
+    <ClInclude Include="self_unload.hpp">
+      <Filter>helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="boot_restore.hpp">
+      <Filter>helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\headers\shared_data.hpp">
+      <Filter>helpers\shared</Filter>
+    </ClInclude>
+    <ClInclude Include="..\headers\shared_data_hv.hpp">
+      <Filter>helpers\shared</Filter>
+    </ClInclude>
+    <ClInclude Include="..\headers\sdk\hypevisor_sdk.hpp">
+      <Filter>sdk</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\face_fs.hpp">
+      <Filter>helpers</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="sdk">
+      <UniqueIdentifier>{9d83cc74-ac25-4404-be8d-ec8c89996b86}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="helpers">
+      <UniqueIdentifier>{7b57eb48-7b3d-4788-9525-89079278bf6f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="helpers\shared">
+      <UniqueIdentifier>{31636c2b-6075-45c3-a4a1-9e4eeaca2723}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="export_list.def" />
+  </ItemGroup>
+</Project>

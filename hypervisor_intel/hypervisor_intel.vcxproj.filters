@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="hypevisor_main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="helpers.hpp">
+      <Filter>helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="globals.hpp" />
+    <ClInclude Include="platform\intel\memory\paging.hpp">
+      <Filter>arch\intel\utils\memory</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\intel\utils.hpp">
+      <Filter>arch\intel\utils</Filter>
+    </ClInclude>
+    <ClInclude Include="..\headers\shared_data_hv.hpp">
+      <Filter>shared</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\core_data.hpp">
+      <Filter>helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="internals.h">
+      <Filter>sdk</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\intel\vmx.hpp">
+      <Filter>sdk\intel</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\intel\cpuid_hlt_handler.hpp">
+      <Filter>arch\intel</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\intel\ept_mtf_handler.hpp">
+      <Filter>arch\intel</Filter>
+    </ClInclude>
+    <ClInclude Include="instructions\instructions.hpp">
+      <Filter>instructions</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\intel\ept\ept_entry.hpp" />
+    <ClInclude Include="emulator\emulator.hpp">
+      <Filter>emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="emulator\emulator_utils.hpp">
+      <Filter>emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\intel\cpuid.hpp" />
+    <ClInclude Include="test\mtrr.hpp" />
+    <ClInclude Include="test\ept.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="helpers">
+      <UniqueIdentifier>{7b57eb48-7b3d-4788-9525-89079278bf6f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="arch">
+      <UniqueIdentifier>{f2f9e49b-3eab-48ea-8dcd-c0b91d98d56b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="arch\intel">
+      <UniqueIdentifier>{3a54a947-6e88-48f0-8e87-e1aac8e02e3b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="arch\intel\utils">
+      <UniqueIdentifier>{688a979a-a665-4dec-868c-58d457ffc0a8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="arch\intel\utils\memory">
+      <UniqueIdentifier>{2032fa64-97ae-4169-ad40-4a343ee1ff69}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="arch\amd">
+      <UniqueIdentifier>{324c04d4-1547-4b45-9f50-bf3c98d00f86}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="shared">
+      <UniqueIdentifier>{48d7ed5a-8805-4cbc-b5f4-4c3d72b361eb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="sdk">
+      <UniqueIdentifier>{8a981de6-3a9d-4882-8872-ba836111ebee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="sdk\intel">
+      <UniqueIdentifier>{0c2fcc9a-6b95-448b-8c8e-86694ad9dea7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="util">
+      <UniqueIdentifier>{815cb04e-1434-4d6d-9e76-e969f8d4ab06}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="instructions">
+      <UniqueIdentifier>{3206c92b-cfe5-4842-878b-24fb03582ff1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="emulator">
+      <UniqueIdentifier>{47c074b7-06d8-4540-a4cc-637cd79ae707}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="util\stl">
+      <UniqueIdentifier>{7e82b2a0-283a-4ab1-93c9-62c6ff40462d}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="export_list.def" />
+  </ItemGroup>
+</Project>

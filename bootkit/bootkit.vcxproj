@@ -1,0 +1,239 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="12.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Dbg|x64">
+      <Configuration>Dbg</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Rel|x64">
+      <Configuration>Rel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{3B725F50-D74E-4CE5-B3AE-3D68AAED5E83}</ProjectGuid>
+    <TemplateGuid>{1bc93793-694f-48fe-9372-81e2b05556fd}</TemplateGuid>
+    <TargetFrameworkVersion>
+    </TargetFrameworkVersion>
+    <MinimumVisualStudioVersion>12.0</MinimumVisualStudioVersion>
+    <Configuration>Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">Win32</Platform>
+    <RootNamespace>FecurityVM</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>1_bootkit</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Dbg|x64'" Label="Configuration">
+    <TargetVersion>Windows10</TargetVersion>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>ClangCL</PlatformToolset>
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <DriverType>KMDF</DriverType>
+    <DriverTargetPlatform>Universal</DriverTargetPlatform>
+    <SpectreMitigation>false</SpectreMitigation>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <Driver_SpectreMitigation>false</Driver_SpectreMitigation>
+    <LLVMInstallDir>C:\Program Files\LLVM</LLVMInstallDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Rel|x64'" Label="Configuration">
+    <TargetVersion>Windows10</TargetVersion>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>ClangCL</PlatformToolset>
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <DriverType>KMDF</DriverType>
+    <DriverTargetPlatform>Universal</DriverTargetPlatform>
+    <SpectreMitigation>false</SpectreMitigation>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <Driver_SpectreMitigation>false</Driver_SpectreMitigation>
+    <LLVMInstallDir>C:\Program Files\LLVM</LLVMInstallDir>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Dbg|x64'">
+    <DebuggerFlavor>DbgengKernelDebugger</DebuggerFlavor>
+    <TargetExt>.dll</TargetExt>
+    <IncludePath>$(ProjectDir)utils\uefi\edk2\StdLib\Include;$(ProjectDir)utils\uefi\edk2\MdePkg\Include;$(ProjectDir)utils\uefi\edk2\MdePkg\Include\X64;$(ProjectDir)utils\uefi\edk2\ShellPkg\Include;$(ProjectDir)utils\uefi\edk2\CryptoPkg\Include;D:\FACE\Libs;$(windowssdkdir_10)include\$(targetplatformversion)\km;D:\Fecurity;D:\FACE\Libs\other_inc\zydis;$(IncludePath)</IncludePath>
+    <LibraryPath>$(windowssdkdir_10)lib\$(targetplatformversion)\km\x64;D:\FACE\Libs\other_inc\zydis\Zydis;$(LibraryPath)</LibraryPath>
+    <IntDir>$(MSBuildProjectDirectory)\..\$(Platform)\Temp\$(Configuration)\$(MSBuildProjectName)\</IntDir>
+    <TargetName>bootkit_main</TargetName>
+    <OutDir>$(MSBuildProjectDirectory)\..\$(Platform)\</OutDir>
+    <GenerateManifest>false</GenerateManifest>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Rel|x64'">
+    <DebuggerFlavor>DbgengKernelDebugger</DebuggerFlavor>
+    <TargetExt>.dll</TargetExt>
+    <IncludePath>$(ProjectDir)utils\uefi\edk2\StdLib\Include;$(ProjectDir)utils\uefi\edk2\MdePkg\Include;$(ProjectDir)utils\uefi\edk2\MdePkg\Include\X64;$(ProjectDir)utils\uefi\edk2\ShellPkg\Include;$(ProjectDir)utils\uefi\edk2\CryptoPkg\Include;D:\FACE\Libs;$(windowssdkdir_10)include\$(targetplatformversion)\km;D:\Fecurity;D:\FACE\Libs\other_inc\zydis;$(IncludePath)</IncludePath>
+    <LibraryPath>$(windowssdkdir_10)lib\$(targetplatformversion)\km\x64;D:\FACE\Libs\other_inc\zydis\Zydis;$(LibraryPath)</LibraryPath>
+    <IntDir>$(MSBuildProjectDirectory)\..\$(Platform)\Temp\$(Configuration)\$(MSBuildProjectName)\</IntDir>
+    <TargetName>bootkit_main</TargetName>
+    <OutDir>$(MSBuildProjectDirectory)\..\$(Platform)\</OutDir>
+    <GenerateManifest>false</GenerateManifest>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Dbg|x64'">
+    <ClCompile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <WholeProgramOptimization>true</WholeProgramOptimization>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ControlFlowGuard>false</ControlFlowGuard>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <FloatingPointExceptions>false</FloatingPointExceptions>
+      <CreateHotpatchableImage>false</CreateHotpatchableImage>
+      <GuardEHContMetadata>
+      </GuardEHContMetadata>
+      <StringPooling>true</StringPooling>
+      <ExceptionHandling>false</ExceptionHandling>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <OmitFramePointers>true</OmitFramePointers>
+      <EnableEnhancedInstructionSet>NotSet</EnableEnhancedInstructionSet>
+      <AdditionalOptions>/DDBG_COM_PORT_ADDR=0x3F8 /clang:-fno-asynchronous-unwind-tables /clang:-fno-unwind-tables /clang:-section-start=.text=0x802000 /clang:-mno-mmx /clang:-mno-sse /clang:-mno-sse2 /clang:-mno-sse3 /clang:-mno-sse3 /clang:-mno-sse4 /clang:-mno-sse4a /clang:-mno-sse4.1 /clang:-mno-sse4.2 /clang:-mno-avx /clang:-mno-avx2 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <BuildStlModules>false</BuildStlModules>
+    </ClCompile>
+    <Link>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+    </Link>
+    <Link>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <EntryPointSymbol>bootkit_main</EntryPointSymbol>
+      <CETCompat>false</CETCompat>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <SubSystem>Native</SubSystem>
+      <LargeAddressAware>true</LargeAddressAware>
+      <IgnoreAllDefaultLibraries>true</IgnoreAllDefaultLibraries>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AssemblyDebug>
+      </AssemblyDebug>
+      <AdditionalDependencies>ntoskrnl.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <TargetMachine>MachineX64</TargetMachine>
+      <SectionAlignment>
+      </SectionAlignment>
+      <AdditionalOptions>/MAP %(AdditionalOptions)</AdditionalOptions>
+      <ModuleDefinitionFile>export_list.def</ModuleDefinitionFile>
+    </Link>
+    <PostBuildEvent>
+      <Command>..\utils\write_header.exe "..\x64\bootkit_main.dll" "..\headers\bootkit_module_dll.cpp" bootkit_raw_bytes 11 22 33</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Rel|x64'">
+    <ClCompile>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <WholeProgramOptimization>true</WholeProgramOptimization>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ControlFlowGuard>false</ControlFlowGuard>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <FloatingPointExceptions>false</FloatingPointExceptions>
+      <CreateHotpatchableImage>false</CreateHotpatchableImage>
+      <GuardEHContMetadata>
+      </GuardEHContMetadata>
+      <StringPooling>true</StringPooling>
+      <ExceptionHandling>false</ExceptionHandling>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <DebugInformationFormat>None</DebugInformationFormat>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <OmitFramePointers>true</OmitFramePointers>
+      <EnableEnhancedInstructionSet>NotSet</EnableEnhancedInstructionSet>
+      <AdditionalOptions>/clang:-fno-asynchronous-unwind-tables /clang:-fno-unwind-tables /clang:-section-start=.text=0x802000 /clang:-mno-mmx /clang:-mno-sse /clang:-mno-sse2 /clang:-mno-sse3 /clang:-mno-sse3 /clang:-mno-sse4 /clang:-mno-sse4a /clang:-mno-sse4.1 /clang:-mno-sse4.2 /clang:-mno-avx /clang:-mno-avx2 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Create</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <PreprocessorDefinitions>PROD;NDEBUG;NCONDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <BuildStlModules>false</BuildStlModules>
+    </ClCompile>
+    <Link>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+    </Link>
+    <Link>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <EntryPointSymbol>bootkit_main</EntryPointSymbol>
+      <CETCompat>false</CETCompat>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <SubSystem>Native</SubSystem>
+      <LargeAddressAware>true</LargeAddressAware>
+      <IgnoreAllDefaultLibraries>true</IgnoreAllDefaultLibraries>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <AssemblyDebug>
+      </AssemblyDebug>
+      <AdditionalDependencies>ntoskrnl.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <TargetMachine>MachineX64</TargetMachine>
+      <SectionAlignment>
+      </SectionAlignment>
+      <AdditionalOptions>/MAP %(AdditionalOptions)</AdditionalOptions>
+      <ModuleDefinitionFile>export_list.def</ModuleDefinitionFile>
+    </Link>
+    <PostBuildEvent>
+      <Command>
+      </Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <FilesToPackage Include="$(TargetPath)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\headers\boot_logo.cpp" />
+    <ClCompile Include="..\headers\cheat_module.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Dbg|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\headers\hv_module_amd.cpp" />
+    <ClCompile Include="..\headers\hv_module_intel.cpp" />
+    <ClCompile Include="..\headers\postcall_module.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Dbg|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="bootkit_main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\headers\shared_data_hv.hpp" />
+    <ClInclude Include="bytes.hpp" />
+    <ClInclude Include="hwid\hwid.hpp" />
+    <ClInclude Include="hwid\smbios.hpp" />
+    <ClInclude Include="hyperv.hpp" />
+    <ClInclude Include="internals.h" />
+    <ClInclude Include="spoofer.hpp" />
+    <ClInclude Include="structures.hpp" />
+    <ClInclude Include="utils\helpers.hpp" />
+    <ClInclude Include="utils\mapper.hpp" />
+    <ClInclude Include="utils\uefi\uefi_internals.hpp" />
+    <ClInclude Include="..\headers\shared_data.hpp" />
+    <ClInclude Include="boot_part.hpp" />
+    <ClInclude Include="globals.hpp" />
+    <ClInclude Include="spoofer\smbios\smbios.hpp" />
+    <ClInclude Include="spoofer\spoofer_efi.hpp" />
+    <ClInclude Include="utils\inline_hook.hpp" />
+    <ClInclude Include="utils\uefi\efi_sdk.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="export_list.def" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
+  </ImportGroup>
+</Project>

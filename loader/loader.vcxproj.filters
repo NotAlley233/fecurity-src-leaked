@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="loader_main.cpp" />
+    <ClCompile Include="..\headers\bootkit_module_dll.cpp">
+      <Filter>resources</Filter>
+    </ClCompile>
+    <ClCompile Include="Application\ApplicationResources.cpp">
+      <Filter>Application</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="utils">
+      <UniqueIdentifier>{3a0b2537-691a-4937-8b8d-6f29d7546fc1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="utils\boot">
+      <UniqueIdentifier>{92c7ba9e-fa16-44b8-a31b-842508e7448c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="utils\vmp">
+      <UniqueIdentifier>{5205640d-6141-4071-836b-272f0f972366}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="utils\cleaner">
+      <UniqueIdentifier>{ad8c4e4d-3509-4f5d-ae62-9d7cfaa7fc46}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="utils\prep">
+      <UniqueIdentifier>{9b0c6c1e-dd52-4f65-a2a7-e8997ccdb0d1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="resources">
+      <UniqueIdentifier>{409b5709-b705-4b09-9df9-a47a7ffe6b66}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="vmp">
+      <UniqueIdentifier>{1b174b27-9a7a-411d-8205-1e356a875230}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Application">
+      <UniqueIdentifier>{029724cc-e742-4f5f-bda5-da3887d22ffd}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="helpers\utils.hpp">
+      <Filter>utils</Filter>
+    </ClInclude>
+    <ClInclude Include="globals.hpp" />
+    <ClInclude Include="defs.hpp" />
+    <ClInclude Include="helpers\files_helper.hpp">
+      <Filter>utils</Filter>
+    </ClInclude>
+    <ClInclude Include="helpers\boot_state_parsrer.hpp">
+      <Filter>utils\boot</Filter>
+    </ClInclude>
+    <ClInclude Include="..\headers\shared_data.hpp">
+      <Filter>utils</Filter>
+    </ClInclude>
+    <ClInclude Include="helpers\pe_file.hpp">
+      <Filter>utils</Filter>
+    </ClInclude>
+    <ClInclude Include="vmp\VMProtectSDK.h">
+      <Filter>utils\vmp</Filter>
+    </ClInclude>
+    <ClInclude Include="vmp\lic.hpp">
+      <Filter>utils\vmp</Filter>
+    </ClInclude>
+    <ClInclude Include="icon\resource.h">
+      <Filter>resources</Filter>
+    </ClInclude>
+    <ClInclude Include="helpers\prep_system.hpp">
+      <Filter>utils\prep</Filter>
+    </ClInclude>
+    <ClInclude Include="helpers\cpuid.hpp">
+      <Filter>utils</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\builder\face_bootkit\_rel\loader\vmp\lic.hpp" />
+    <ClInclude Include="Application\ApplicationResources.hpp">
+      <Filter>Application</Filter>
+    </ClInclude>
+    <ClInclude Include="Application\PEHeader.hpp">
+      <Filter>Application</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="vmp\VMProtectSDK64.lib">
+      <Filter>utils\vmp</Filter>
+    </Library>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="icon\3_loader.aps">
+      <Filter>resources</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="icon\3_loader.rc">
+      <Filter>resources</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="icon\icon1.ico">
+      <Filter>resources</Filter>
+    </Image>
+  </ItemGroup>
+</Project>

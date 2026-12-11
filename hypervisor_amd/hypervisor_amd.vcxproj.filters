@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="hypevisor_main.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="helpers.hpp">
+      <Filter>helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="globals.hpp" />
+    <ClInclude Include="..\headers\shared_data_hv.hpp">
+      <Filter>shared</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\core_data.hpp">
+      <Filter>helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="internals.h">
+      <Filter>sdk</Filter>
+    </ClInclude>
+    <ClInclude Include="instructions\instructions.hpp">
+      <Filter>instructions</Filter>
+    </ClInclude>
+    <ClInclude Include="emulator\emulator.hpp">
+      <Filter>emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="emulator\emulator_utils.hpp">
+      <Filter>emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\amd\cpuid.hpp" />
+    <ClInclude Include="platform\amd\cpuid_handler.hpp" />
+    <ClInclude Include="platform\amd\memory\paging.hpp" />
+    <ClInclude Include="platform\amd\svm.hpp" />
+    <ClInclude Include="platform\amd\npt\npt.hpp" />
+    <ClInclude Include="platform\amd\npt\nesting.hpp" />
+    <ClInclude Include="platform\amd\handlers\page_swapper.hpp" />
+    <ClInclude Include="platform\amd\npt\entry.hpp" />
+    <ClInclude Include="platform\amd\npt\entry_imp.hpp" />
+    <ClInclude Include="platform\amd\npf_handler.hpp" />
+    <ClInclude Include="debug\idt.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="helpers">
+      <UniqueIdentifier>{7b57eb48-7b3d-4788-9525-89079278bf6f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="shared">
+      <UniqueIdentifier>{48d7ed5a-8805-4cbc-b5f4-4c3d72b361eb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="sdk">
+      <UniqueIdentifier>{8a981de6-3a9d-4882-8872-ba836111ebee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="sdk\intel">
+      <UniqueIdentifier>{0c2fcc9a-6b95-448b-8c8e-86694ad9dea7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="util">
+      <UniqueIdentifier>{815cb04e-1434-4d6d-9e76-e969f8d4ab06}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="instructions">
+      <UniqueIdentifier>{3206c92b-cfe5-4842-878b-24fb03582ff1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="instructions\add">
+      <UniqueIdentifier>{323ebdfe-e197-4562-992e-d67847051676}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="instructions\cmp">
+      <UniqueIdentifier>{96c630e8-a9f4-4931-a691-0696c19983a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="instructions\test">
+      <UniqueIdentifier>{9ea49d9a-085c-4c2a-9e52-cc3dd935d59e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="instructions\sub">
+      <UniqueIdentifier>{439fc402-fee6-46ed-bf2c-7a23dccc5401}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="instructions\xor">
+      <UniqueIdentifier>{607246dc-e485-4129-b58b-84155ae2856b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="instructions\or">
+      <UniqueIdentifier>{9d0181db-d16e-4f07-becb-355b42c08cf9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="emulator">
+      <UniqueIdentifier>{47c074b7-06d8-4540-a4cc-637cd79ae707}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="util\stl">
+      <UniqueIdentifier>{7e82b2a0-283a-4ab1-93c9-62c6ff40462d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="handlers">
+      <UniqueIdentifier>{fd6cfd49-d87a-4ffd-92d8-bf79353f6bae}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="export_list.def" />
+  </ItemGroup>
+</Project>

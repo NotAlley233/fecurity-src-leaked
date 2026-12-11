@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="bootkit_main.cpp" />
+    <ClCompile Include="..\headers\postcall_module.cpp">
+      <Filter>resources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\headers\cheat_module.cpp">
+      <Filter>resources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\headers\boot_logo.cpp">
+      <Filter>resources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\headers\hv_module_amd.cpp">
+      <Filter>resources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\headers\hv_module_intel.cpp">
+      <Filter>resources</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="globals.hpp" />
+    <ClInclude Include="utils\inline_hook.hpp">
+      <Filter>helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="boot_part.hpp">
+      <Filter>helpers\boot</Filter>
+    </ClInclude>
+    <ClInclude Include="spoofer\smbios\smbios.hpp">
+      <Filter>spoofer\smbios</Filter>
+    </ClInclude>
+    <ClInclude Include="spoofer\spoofer_efi.hpp">
+      <Filter>spoofer</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\uefi\efi_sdk.hpp">
+      <Filter>helpers\efi</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\uefi\uefi_internals.hpp">
+      <Filter>helpers\efi</Filter>
+    </ClInclude>
+    <ClInclude Include="..\headers\shared_data.hpp">
+      <Filter>helpers\shared</Filter>
+    </ClInclude>
+    <ClInclude Include="..\headers\shared_data_hv.hpp">
+      <Filter>helpers\shared</Filter>
+    </ClInclude>
+    <ClInclude Include="bytes.hpp">
+      <Filter>resources</Filter>
+    </ClInclude>
+    <ClInclude Include="hwid\hwid.hpp">
+      <Filter>hwid</Filter>
+    </ClInclude>
+    <ClInclude Include="hwid\smbios.hpp">
+      <Filter>hwid</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\mapper.hpp" />
+    <ClInclude Include="internals.h">
+      <Filter>helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="utils\helpers.hpp" />
+    <ClInclude Include="structures.hpp" />
+    <ClInclude Include="hyperv.hpp" />
+    <ClInclude Include="spoofer.hpp">
+      <Filter>modules</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="helpers">
+      <UniqueIdentifier>{7b57eb48-7b3d-4788-9525-89079278bf6f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="helpers\boot">
+      <UniqueIdentifier>{99cdeac9-075e-409e-b97d-af01ca31dd1a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="spoofer">
+      <UniqueIdentifier>{8d0c2f31-2fe4-421c-b2c8-f12951bc64db}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="spoofer\smbios">
+      <UniqueIdentifier>{2cff6684-a349-4883-b9e2-2d978ba2dfd4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="helpers\efi">
+      <UniqueIdentifier>{a0098142-15e1-49aa-b51f-51978a18e687}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="helpers\shared">
+      <UniqueIdentifier>{08fa3cb3-7d26-403e-b920-6dc81845c890}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="resources">
+      <UniqueIdentifier>{e648df80-fb4e-4db9-bd7d-ff0a37bd8510}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="hwid">
+      <UniqueIdentifier>{d82dc696-81b9-4466-80ad-a1fdc606dd3b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="modules">
+      <UniqueIdentifier>{a91a8fb2-3cba-43cc-9ed3-6345a9cdb366}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="export_list.def" />
+  </ItemGroup>
+</Project>
